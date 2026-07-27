@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doméstico | Tienda-Café</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header / Barra Superior Móvil -->
+    <header class="mobile-header">
+        <div class="logo">Doméstico.</div>
+        <div class="cart-icon" id="cartBtn">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"></path></svg>
+            <span class="cart-badge" id="cartCount">0</span>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="mobile-container">
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <span class="hero-tag">Especialidad & Calma</span>
+            <h1>Un rincón íntimo y maravilloso en Santiago.</h1>
+            <p>Café de especialidad, sándwiches artesanales y repostería en un ambiente acogedor.</p>
+            <div class="hero-image-wrapper">
+                <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=800&auto=format&fit=crop" alt="Café Doméstico">
+            </div>
+        </section>
+
+        <!-- Widget Interactivo: Arma tu Café -->
+        <section class="interactive-widget">
+            <div class="widget-header">
+                <h2>Crea tu Café Ideal</h2>
+                <p>Personaliza tu bebida perfecta al instante</p>
+            </div>
+            
+            <div class="widget-card">
+                <div class="option-group">
+                    <label>Base</label>
+                    <div class="chip-group" data-group="base">
+                        <button class="chip active" data-val="Espresso" data-price="2300">Espresso ($2.300)</button>
+                        <button class="chip" data-val="Latte" data-price="2900">Latte ($2.900)</button>
+                        <button class="chip" data-val="Cappuccino" data-price="2900">Cappuccino ($2.900)</button>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <label>Leche Vegetal (Opcional)</label>
+                    <div class="chip-group" data-group="milk">
+                        <button class="chip active" data-val="Entera" data-price="0">Entera / Normal</button>
+                        <button class="chip" data-val="Almendras" data-price="500">+ Almendras ($500)</button>
+                        <button class="chip" data-val="Avena" data-price="500">+ Avena ($500)</button>
+                    </div>
+                </div>
+
+                <div class="widget-footer">
+                    <div class="price-display">
+                        <span class="label">Total:</span>
+                        <span id="customPrice" class="amount">$2.300</span>
+                    </div>
+                    <button class="btn-primary" id="addCustomToCart">Añadir al pedido</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menú de la Cafetería -->
+        <section class="menu-section">
+            <div class="section-title">
+                <h2>Nuestro Menú</h2>
+            </div>
+            
+            <!-- Categorías (Filtros) -->
+            <div class="menu-tabs">
+                <button class="tab-btn active" data-category="all">Todos</button>
+                <button class="tab-btn" data-category="coffee">Bebidas</button>
+                <button class="tab-btn" data-category="bakery">Dulces</button>
+                <button class="tab-btn" data-category="sandwich">Sándwiches</button>
+            </div>
+
+            <!-- Lista de Productos -->
+            <div class="menu-list" id="menuList">
+                <div class="menu-item" data-category="coffee" data-name="Flat White" data-price="2700">
+                    <img src="https://images.unsplash.com/photo-1577968897966-3d4325b36b61?q=80&w=300&auto=format&fit=crop" alt="Flat White">
+                    <div class="item-info">
+                        <h3>Flat White</h3>
+                        <p>Doble shot de espresso y leche texturizada fina.</p>
+                        <span class="price">$2.700</span>
+                    </div>
+                    <button class="btn-add">+</button>
+                </div>
+
+                <div class="menu-item" data-category="coffee" data-name="Latte Chai Frío" data-price="3500">
+                    <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?q=80&w=300&auto=format&fit=crop" alt="Latte Chai Frío">
+                    <div class="item-info">
+                        <h3>Latte Chai Frío</h3>
+                        <p>Bebida refrescante especiada con hielo.</p>
+                        <span class="price">$3.500</span>
+                    </div>
+                    <button class="btn-add">+</button>
+                </div>
+
+                <div class="menu-item" data-category="bakery" data-name="Cheesecake Frutos Rojos" data-price="3800">
+                    <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?q=80&w=300&auto=format&fit=crop" alt="Cheesecake">
+                    <div class="item-info">
+                        <h3>Cheesecake + Frutos Rojos</h3>
+                        <p>Cremoso cheesecake bañado en salsa de frutos rojos.</p>
+                        <span class="price">$3.800</span>
+                    </div>
+                    <button class="btn-add">+</button>
+                </div>
+
+                <div class="menu-item" data-category="bakery" data-name="Apple Crumble" data-price="3800">
+                    <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=300&auto=format&fit=crop" alt="Apple Crumble">
+                    <div class="item-info">
+                        <h3>Apple Crumble</h3>
+                        <p>Delicioso pastel de manzana con costra crujiente.</p>
+                        <span class="price">$3.800</span>
+                    </div>
+                    <button class="btn-add">+</button>
+                </div>
+
+                <div class="menu-item" data-category="sandwich" data-name="Sándwich Jamón Serrano" data-price="5600">
+                    <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?q=80&w=300&auto=format&fit=crop" alt="Sándwich">
+                    <div class="item-info">
+                        <h3>Mozzarella - Jamón Serrano</h3>
+                        <p>Mozzarella, jamón serrano, aceitunas y rúcula.</p>
+                        <span class="price">$5.600</span>
+                    </div>
+                    <button class="btn-add">+</button>
+                </div>
+
+                <div class="menu-item" data-category="sandwich" data-name="Sándwich Queso Crema Pepinillos" data-price="5200">
+                    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=300&auto=format&fit=crop" alt="Sándwich">
+                    <div class="item-info">
+                        <h3>Queso Crema - Pepinillos Dill</h3>
+                        <p>Con aceitunas y berros frescos.</p>
+                        <span class="price">$5.200</span>
+                    </div>
+                    <button class="btn-add">+</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Minimalista -->
+    <footer class="mobile-footer">
+        <p>Doméstico Tienda-Café © 2026</p>
+        <p class="sub-footer">Lastarria 15 / José Miguel de la Barra 476 / Condell 1392 / Infante 42</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
